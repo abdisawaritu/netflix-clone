@@ -1,0 +1,102 @@
+/* ---------- Thumbnail ---------- */
+.card {
+  position: relative;      /* anchor for the absolutely-positioned preview */
+  width: 100%;
+  height: 150px;
+  cursor: pointer;
+  outline: none;
+}
+.card:focus-visible .poster { outline: 2px solid #fff; }
+
+.poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* fill the box without stretching */
+  border-radius: 4px;
+  display: block;
+}
+
+/* ---------- Hover preview ---------- */
+.preview {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 20;             /* above neighbouring cards */
+  width: 300px;
+  background: #141414;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+
+  /* hidden state */
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.7);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* shown on hover, or when anything inside the card has keyboard focus */
+.card:hover .preview,
+.card:focus-within .preview {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+  transition-delay: 0.25s; /* small pause so fast mouse moves don't flash panels */
+}
+
+.previewImg {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 4px 4px 0 0;
+  display: block;
+}
+
+.info { padding: 10px 14px 14px; }
+
+.badge {
+  display: inline-block;
+  background: #e50914;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 1px 8px;
+  border-radius: 3px;
+}
+
+/* ---------- Buttons ---------- */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.actionGroup { display: flex; gap: 8px; }
+
+.actions button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #000;
+  border: 2px solid #fff;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.actions button:hover { background: #ddd; }
+.actions button:focus-visible { outline: 2px solid #e50914; outline-offset: 2px; }
+
+/* toggled on (added / liked) */
+.actions button.active { background: #e50914; border-color: #e50914; color: #fff; }
+
+/* chevron: dark circle */
+.actions .more { background: #141414; color: #fff; border-color: #888; }
+.actions .more:hover { background: #2a2a2a; border-color: #fff; }
+
+/* ---------- Text ---------- */
+.meta { display: flex; gap: 12px; font-size: 14px; margin-bottom: 6px; }
+.genres { color: #aaa; font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .preview { transition: none; }
+}

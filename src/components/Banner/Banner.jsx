@@ -1,46 +1,87 @@
-import { useState, useEffect } from "react";
-import { movieInstance } from "../../utility/MovieInstance";
-import requests from "../../utility/requestUrls";
+import NetflixBannerImage from "../../assets/image/logo.png";
+import { Play, Info } from "lucide-react";
+import styles from "./Banner.module.css";
+import { useEffect, useState } from "react";
+import { movieInstance } from "../../Utility/MovieInstance.js";
+import requests from "../../Utility/RequestUrls.js";
+const BANNER_BASE = "https://image.tmdb.org/t/p/original/";
 
-function Banner() {
-  const [movie, setMovie] = useState(null);
+const Banner = () => {
+  const [bannerImage, setBannerImage] = useState({});
 
   useEffect(() => {
-    async function fetchBanner() {
+    const fetchBannerImage = async () => {
       try {
         const response = await movieInstance.get(
           requests.fetchNetflixOriginals,
         );
 
-        const movies = response.data.results;
-        console.log(movies)
-
-        if (movies && movies.length > 0) {
-          const randomIndex = Math.floor(Math.random() * movies.length);
-
-          setMovie(movies[randomIndex]);
-        }
+        setBannerImage(
+          response.data.results[
+            Math.floor(Math.random() * response.data.results.length)
+          ],
+        );
       } catch (error) {
-        console.error("Error fetching Netflix Originals:", error);
+        console.error("Error fetching banner image:", error);
       }
-    }
+    };
 
-    fetchBanner();
+    fetchBannerImage();
   }, []);
+  console.log(bannerImage);
+
+  function truncateString(str, num) {
+    if (str?.length > num) {
+      return str.slice(0, num) + "...";
+    }
+    return str;
+  }
 
   return (
-    <div>
-      {movie && (
-        <div>
-          <img
-            src={`https://image.tmdb.org/t/p/original${movie.backdrop_path}`}
-            alt={movie.name}
-          />
-          <h2>{movie.name}</h2>
+    <div
+      className={styles.banner}
+      style={{
+        backgroundSize: "cover",
+        backgroundImage: bannerImage?.backdrop_path
+          ? `url("${BANNER_BASE}${bannerImage.backdrop_path}")`
+          : "none",
+      }}
+    >
+      <div className={styles.contents}>
+        {/* netflix image  */}
+        <img
+          className={styles.logoImg}
+          src={NetflixBannerImage}
+          alt="Netflix Logo"
+        />
+
+        {/* title */}
+        <h1 className={styles.title}>
+          {" "}
+          {bannerImage?.original_name || bannerImage?.title}{" "}
+        </h1>
+
+        {/* description */}
+        <h1 className={styles.description}>
+          {truncateString(bannerImage?.overview, 150)}
+        </h1>
+
+        {/* buttons */}
+        <div className={styles.buttonContainer}>
+          <button className={styles.button}>
+            {" "}
+            <Play size={30} /> Play
+          </button>
+          <button className={styles.button}>
+            <Info size={30} /> My List
+          </button>
         </div>
-      )}
+      </div>
+
+      {/* fading effect */}
+
+      <div className={styles.fadeBottom}></div>
     </div>
   );
-}
-
+};
 export default Banner;

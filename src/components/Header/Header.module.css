@@ -1,3 +1,4 @@
+/* header part */
 .header {
   background: transparent;
   padding: 16px 0;
@@ -6,12 +7,14 @@
   left: 0;
   width: 100%;
   z-index: 1000;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(3px);
+  transition: background-color 0.4s ease;
 }
 .scrolled {
   background-color: rgba(0, 0, 0, 0.9);
 }
-.container {
+
+.contanier {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -19,7 +22,6 @@
   margin: 0 auto;
   padding: 0 40px;
   gap: 40px;
-  transition: background-color o4s ease;
 }
 .logo {
   flex-shrink: 0;
@@ -32,7 +34,8 @@
 .logo:hover {
   opacity: 0.8;
 }
-/* nav section  */
+
+/* nav section */
 .nav {
   display: flex;
   gap: 20px;
@@ -42,23 +45,22 @@
 .navLink {
   color: #f5f5f1;
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
+  font-style: 500;
   transition: color 0.3s ease;
   white-space: nowrap;
 }
 .navLink:hover {
-  color: #b3b3b0;
+  color: #b3b3b0 #b3b3b0;
 }
 
-/* right side section */
+/* right side section  */
 .rightSection {
   display: flex;
   align-items: center;
   gap: 20px;
   flex-shrink: 0;
 }
-.searchContainer {
+.searchContanier {
   position: relative;
   display: flex;
   align-items: center;
@@ -78,7 +80,6 @@
 .searchButton:hover {
   color: #b3b3b0;
 }
-
 .searchInput {
   background-color: rgba(255, 255, 255, 0.1);
   border: 1px solid #808080;
@@ -89,15 +90,16 @@
   width: 200px;
   transition: all 0.3s ease;
 }
+
 .searchInput:focus {
   outline: none;
   background-color: rgba(0, 0, 0, 0.5);
   border-color: #f5f5f1;
 }
+
 .searchInput::placeholder {
   color: #808080;
 }
-
 .iconButton {
   position: relative;
   background: none;
@@ -110,37 +112,32 @@
   justify-content: center;
   transition: color 0.3s ease;
 }
-.iconButton:hover {
-  color: #b3b3b0;
-}
+
 .notificationBadge {
   position: absolute;
   top: 2px;
   right: 2px;
   width: 14px;
   height: 14px;
-  background-color: #e50914;
+  background-color: red;
   border-radius: 50%;
 }
-.profileContainer {
+.profileContanier {
   position: relative;
 }
 .profileButton {
   background: none;
   border: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
   color: #f5f5f1;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 4px;
+  display: flex;
+  align-items: center;
   transition: all 0.3s ease;
+  border-radius: 4px;
+  gap: 8px;
 }
-.profileButton:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-.profileAvatar {
+.profileAvator {
   width: 32px;
   height: 32px;
   background-color: #564d4d;
@@ -151,7 +148,6 @@
   color: #f5f5f1;
   font-size: 16px;
 }
-
 .profileMenu {
   position: absolute;
   top: 100%;
@@ -164,6 +160,7 @@
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
   animation: slideDown 0.2s ease-out;
 }
+
 @keyframes slideDown {
   from {
     opacity: 0;
@@ -174,12 +171,13 @@
     transform: translateY(0);
   }
 }
+
 .profileMenuItem {
   display: block;
   width: 100%;
   padding: 12px 16px;
   color: #f5f5f1;
-  text-align: justify;
+  text-align: left;
   background: none;
   border: none;
   cursor: pointer;
@@ -187,9 +185,11 @@
   transition: background-color 0.2s ease;
   text-decoration: none;
 }
+
 .profileMenuItem:hover {
   background-color: rgba(255, 255, 255, 0.1);
 }
+
 .profileMenuDivider {
   border: none;
   border-top: 1px solid #404040;
@@ -202,48 +202,56 @@
     padding: 0 24px;
     gap: 24px;
   }
+
   .nav {
     gap: 16px;
   }
+
   .navLink {
     font-size: 13px;
   }
+
   .searchInput {
     width: 150px;
   }
 }
-
 @media (max-width: 768px) {
   .container {
     padding: 0 16px;
     gap: 16px;
   }
+
   .nav {
     display: none;
   }
+
   .logo {
     width: 80px;
   }
+
   .searchInput {
     width: 120px;
   }
+
   .rightSection {
     gap: 16px;
   }
 }
-
 @media (max-width: 480px) {
   .container {
     padding: 0 12px;
   }
+
   .logo {
     width: 70px;
   }
+
   .searchInput {
     width: 100px;
     font-size: 12px;
     padding: 6px 12px;
   }
+
   .rightSection {
     gap: 12px;
   }

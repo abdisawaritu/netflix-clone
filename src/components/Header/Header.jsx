@@ -1,40 +1,43 @@
-import { useEffect, useState } from "react";
-import styles from "./Header.module.css";
 import logo from "../../assets/image/logo.png";
+
 import { Link } from "react-router";
 import { Search, Bell, User, ChevronDown } from "lucide-react";
-
+import styles from "./Header.module.css";
+import { useEffect, useState } from "react";
 const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  // for blur
 
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handlerScroll = () => {
-      if (window.screenY > 50) {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
         setIsScrolled(true);
       } else {
         setIsScrolled(false);
       }
     };
-    window.addEventListener("scroll", handlerScroll);
-    return () => window.removeEventListener("scroll", handlerScroll);
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <header className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}>
-      <div className={styles.container}>
-        {/* logo  */}
-        <img className={styles.logo} src={logo} alt="logo" />
+    <header
+      className={` ${styles.header}  ${isScrolled ? styles.scrolled : ""}`}
+    >
+      <div className={styles.contanier}>
+        {/* logo */}
 
-        {/* Naviagation list */}
+        <img className={styles.logo} src={logo} alt="Logo Image" />
+
+        {/* Navigation  Link */}
+
         <nav className={styles.nav}>
           <Link className={styles.navLink} href="">
-            Home
-          </Link>
-          <Link className={styles.navLink} href="">
-            TV Shows
+            Tv Shows
           </Link>
           <Link className={styles.navLink} href="">
             Movies
@@ -43,17 +46,22 @@ const Header = () => {
             New & Popular
           </Link>
           <Link className={styles.navLink} href="">
+            Home
+          </Link>
+          <Link className={styles.navLink} href="">
             My List
           </Link>
           <Link className={styles.navLink} href="">
-            Browse by Languages
+            Browse by Language
           </Link>
         </nav>
 
-        {/* Right side sections  */}
+        {/* right  Side  Section */}
+
         <div className={styles.rightSection}>
           {/* search */}
-          <div className={styles.searchContainer}>
+
+          <div className={styles.searchContanier}>
             <button
               onClick={() => setIsSearchOpen(!isSearchOpen)}
               className={styles.searchButton}
@@ -70,31 +78,33 @@ const Header = () => {
           </div>
 
           {/* Notification */}
-          <div>
-            <button className={styles.iconButton}>
-              <Bell size={20} />
-              <span className={styles.notificationBadge}>3</span>
-            </button>
-          </div>
+
+          <button className={styles.iconButton}>
+            <Bell />
+
+            <span className={styles.notificationBadge}>4</span>
+          </button>
 
           {/* profile */}
-          <div className={styles.profileContainer}>
+
+          <div className={styles.profileContanier}>
             <button
               onClick={() => setIsProfileOpen(!isProfileOpen)}
               className={styles.profileButton}
             >
-              <div className={styles.profileAvatar}>
-                <User size={20} />
+              {/* user icon  */}
+              <div className={styles.profileAvator}>
+                <User />
               </div>
 
-              <div>
-                <ChevronDown size={20} />
-              </div>
+              {/* dropdown  icon  */}
+              <ChevronDown />
             </button>
+
             {isProfileOpen && (
               <div className={styles.profileMenu}>
                 <Link className={styles.profileMenuItem}>Account</Link>
-                <Link className={styles.profileMenuItem}>help Center</Link>
+                <Link className={styles.profileMenuItem}>Help Center</Link>
                 <hr className={styles.profileMenuDivider} />
                 <button className={styles.profileMenuItem}>Sign out</button>
               </div>

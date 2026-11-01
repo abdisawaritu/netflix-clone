@@ -5,6 +5,18 @@ import Card from "./components/Card/Card";
 import Footer from "./components/Footer/Footer";
 import { movies } from "./Data/Data";
 
+import './App.css'
+import Header from './components/Header/Header'
+import Banner from './components/Banner/Banner'
+function App() {
+  
+
+return (
+  <>
+    <Header />
+    <Banner />
+  </>
+);
 function App() {
   return (
     <>

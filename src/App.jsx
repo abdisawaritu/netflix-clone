@@ -4,24 +4,14 @@ import BannerUI from "./components/BannerUI/BannerUI";
 import Card from "./components/Card/Card";
 import Footer from "./components/Footer/Footer";
 import { movies } from "./Data/Data";
+import Banner from "./components/Banner/Banner";
 
-import './App.css'
-import Header from './components/Header/Header'
-import Banner from './components/Banner/Banner'
-function App() {
-  
-
-return (
-  <>
-    <Header />
-    <Banner />
-  </>
-);
 function App() {
   return (
     <>
       <Header />
-      <BannerUI />
+      {/* <BannerUI /> */}
+      <Banner />
 
       {/* temporary test area until the teammate's Row is ready */}
       <main style={{ padding: "40px 4% 80px" }}>

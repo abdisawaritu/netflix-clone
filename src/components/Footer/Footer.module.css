@@ -1,0 +1,96 @@
+/* ===== Footer Container ===== */
+.footer {
+  background-color: #141414;
+  color: #808080;
+  padding: 48px 0 32px;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 4%;
+}
+
+/* ===== Social Media Icons ===== */
+.socialIcons {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.socialLink {
+  color: #fff;
+  font-size: 22px;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.socialLink:hover {
+  color: #e50914;
+}
+
+/* ===== Footer Links Grid ===== */
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 20px;
+  margin-bottom: 28px;
+}
+
+.footerLink {
+  color: #808080;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.footerLink:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* ===== Copyright ===== */
+.copyright {
+  color: #808080;
+  font-size: 13px;
+  margin-top: 24px;
+}
+
+/* ===== Responsive Breakpoints ===== */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .linksGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile landscape */
+@media (max-width: 600px) {
+  .linksGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 16px;
+  }
+
+  .footer {
+    padding: 36px 0 24px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 400px) {
+  .linksGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .socialIcons {
+    gap: 20px;
+  }
+
+  .socialLink {
+    font-size: 20px;
+  }
+}

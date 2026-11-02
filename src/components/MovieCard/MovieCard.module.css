@@ -8,6 +8,11 @@
   z-index: 1;
 }
 
+.cardWrapper:hover,
+.cardWrapper.active {
+  z-index: 1000;
+}
+
 .poster {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -18,43 +23,48 @@
   z-index: 2;
   display: block;
 }
+
 .hoverCard {
   position: absolute;
-  top: -50px;
+  top: -40px;
   left: 50%;
   transform: translateX(-50%) scale(0.95);
-  width: 320px;
-  min-height: 305px;
+  width: 310px;
+  min-height: 290px;
   height: auto;
-  background: #111;
+  background: #141414;
   border-radius: 8px;
   overflow: visible;
-  box-shadow: 0px 20px 40px rgba(0, 0, 0, 0.8);
+  box-shadow: 0px 16px 36px rgba(0, 0, 0, 0.9);
 
   /* hidden  by default */
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease,
-    transform 0.3s ease;
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease;
 
   /* optimization */
   will-change: transform, opacity;
   backface-visibility: hidden;
   pointer-events: none;
-  z-index: 999999;
+  z-index: 1000;
 }
-.cardWrapper:hover .hoverCard {
+
+.cardWrapper:hover .hoverCard,
+.cardWrapper.active .hoverCard,
+.hoverCard.showCard {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) scale(1);
   pointer-events: auto;
 }
+
 .hoverCard:hover {
   opacity: 1;
   visibility: visible;
-  transform: scale(1);
+  transform: translateX(-50%) scale(1);
   pointer-events: auto;
 }
 .hoverImage {
@@ -127,19 +137,127 @@
 }
 
 /* ===== Responsive Breakpoints ===== */
+
+/* Tablet: Scale hover/click card so it does NOT cover adjacent cards */
+@media (max-width: 1024px) {
+  .hoverCard {
+    width: 220px;
+    min-height: 235px;
+    top: -25px;
+    border-radius: 6px;
+    box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.95);
+  }
+
+  .hoverImage {
+    height: 100px;
+  }
+
+  .buttonsRow {
+    margin: 8px 10px;
+    gap: 6px;
+  }
+
+  .circleButton,
+  .circleButtonSmall {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .metaRow {
+    margin: 6px 10px;
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .genres {
+    font-size: 11px;
+    margin: 4px 10px 8px 10px;
+  }
+}
+
+/* Mobile: Enable tap popup with compact, centered sizing */
 @media (max-width: 768px) {
   .cardWrapper {
     max-width: 100%;
     height: auto;
   }
 
-  /* On mobile touchscreens, hide desktop hover card popover */
   .hoverCard {
-    display: none;
+    width: 195px;
+    min-height: 210px;
+    top: -18px;
+    border-radius: 6px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.95);
   }
 
-  .cardWrapper:active .poster {
-    transform: scale(0.96);
+  .hoverImage {
+    height: 90px;
+  }
+
+  .badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    margin: 6px 0 0 8px;
+  }
+
+  .buttonsRow {
+    margin: 6px 8px;
+    gap: 5px;
+  }
+
+  .circleButton,
+  .circleButtonSmall {
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .metaRow {
+    margin: 4px 8px;
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .genres {
+    font-size: 10px;
+    margin: 4px 8px 8px 8px;
+  }
+}
+
+/* Small mobile: ultra-compact */
+@media (max-width: 480px) {
+  .hoverCard {
+    width: 165px;
+    min-height: 180px;
+    top: -12px;
+  }
+
+  .hoverImage {
+    height: 75px;
+  }
+
+  .badge {
+    font-size: 9px;
+    margin: 4px 0 0 6px;
+  }
+
+  .buttonsRow {
+    margin: 4px 6px;
+    gap: 4px;
+  }
+
+  .circleButton,
+  .circleButtonSmall {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .metaRow {
+    font-size: 10px;
+    margin: 3px 6px;
+  }
+
+  .genres {
+    display: none;
   }
 }
 

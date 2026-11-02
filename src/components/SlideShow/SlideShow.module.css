@@ -18,6 +18,12 @@
   display: flex;
   align-items: center;
   height: 100%; /* remove 130% */
+  transition: z-index 0.2s ease;
+}
+
+.Row :global(.swiper-slide:hover),
+.Row :global(.swiper-slide:focus-within) {
+  z-index: 100;
 }
 
 /* Navigation buttons base style */
@@ -44,3 +50,48 @@
   opacity: 1;
   pointer-events: auto;
 }
+
+/* ===== Responsive Breakpoints ===== */
+@media (max-width: 1024px) {
+  .title {
+    font-size: 1.25rem;
+    padding-left: 24px;
+  }
+
+  .Row :global(.swiper) {
+    height: 220px;
+    padding: 0 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 1.1rem;
+    padding-left: 16px;
+    margin-bottom: 4px;
+  }
+
+  .Row :global(.swiper) {
+    height: 180px;
+    padding: 0 16px;
+  }
+
+  /* On mobile touch devices, swipe gestures replace arrows */
+  .Row :global(.swiper-button-prev),
+  .Row :global(.swiper-button-next) {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 0.95rem;
+    padding-left: 12px;
+  }
+
+  .Row :global(.swiper) {
+    height: 140px;
+    padding: 0 12px;
+  }
+}
+

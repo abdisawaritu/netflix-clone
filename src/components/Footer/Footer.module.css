@@ -62,14 +62,18 @@
 /* ===== Responsive Breakpoints ===== */
 
 /* Tablet */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .linksGrid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer {
+    padding: 40px 0 28px;
   }
 }
 
 /* Mobile landscape */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .linksGrid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px 16px;
@@ -81,7 +85,7 @@
 }
 
 /* Small mobile */
-@media (max-width: 400px) {
+@media (max-width: 480px) {
   .linksGrid {
     grid-template-columns: 1fr;
   }

@@ -25,3 +25,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Task Documentation (local only)
+TASK_T15_RESPONSIVE_WALKTHROUGH.md

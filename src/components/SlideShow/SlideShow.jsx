@@ -3,7 +3,7 @@ import styles from "./SlideShow.module.css";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-import "Swiper/css/navigation";
+import "swiper/css/navigation";
 
 // Import Swiper styles
 import "swiper/css";
@@ -17,7 +17,25 @@ const SlideShow = ({ title, movies }) => {
           modules={[Navigation]}
           navigation
           spaceBetween={10}
-          slidesPerView={5.8}
+          slidesPerView={2.2}
+          breakpoints={{
+            480: {
+              slidesPerView: 2.8,
+              spaceBetween: 10,
+            },
+            768: {
+              slidesPerView: 3.8,
+              spaceBetween: 12,
+            },
+            1024: {
+              slidesPerView: 4.8,
+              spaceBetween: 12,
+            },
+            1280: {
+              slidesPerView: 5.8,
+              spaceBetween: 14,
+            },
+          }}
         >
           {movies?.map((movie) => (
             <SwiperSlide key={movie.id}>

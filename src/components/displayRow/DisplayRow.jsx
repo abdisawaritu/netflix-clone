@@ -1,7 +1,7 @@
 import styles from "./DisplayRow.module.css";
 import SlideShow from "../SlideShow/SlideShow";
-import { movieInstance } from "../../Utility/MovieInstance.js";
-import requests from "../../Utility/RequestUrls.js";
+import { movieInstance } from "../../utility/MovieInstance.js";
+import requests from "../../utility/requestUrls.js";
 import { useEffect, useState } from "react";
 
 const DisplayRow = () => {

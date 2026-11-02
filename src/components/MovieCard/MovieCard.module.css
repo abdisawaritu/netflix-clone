@@ -1,7 +1,7 @@
 .cardWrapper {
   position: relative;
-  width: 290px;
-  height: 198px;
+  width: 100%;
+  max-width: 290px;
   cursor: pointer;
   transition: transform 0.3s ease;
   overflow: visible;
@@ -9,13 +9,14 @@
 }
 
 .poster {
-  width: 227px;
-  height: 128px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border-radius: 6px;
   object-fit: cover;
   transition: transform 0.3s ease;
   position: relative;
   z-index: 2;
+  display: block;
 }
 .hoverCard {
   position: absolute;
@@ -124,3 +125,21 @@
 .tag {
   color: #ddd;
 }
+
+/* ===== Responsive Breakpoints ===== */
+@media (max-width: 768px) {
+  .cardWrapper {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* On mobile touchscreens, hide desktop hover card popover */
+  .hoverCard {
+    display: none;
+  }
+
+  .cardWrapper:active .poster {
+    transform: scale(0.96);
+  }
+}
+

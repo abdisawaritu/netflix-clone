@@ -1,4 +1,10 @@
-.mainWrapper{
-    padding-left: 2%;
-    background-color: black;
+.mainWrapper {
+  padding-left: 2%;
+  background-color: black;
+}
+
+@media (max-width: 768px) {
+  .mainWrapper {
+    padding-left: 0;
+  }
 }

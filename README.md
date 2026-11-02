@@ -118,7 +118,7 @@ We use Git and GitHub to manage contributions through:
 
 ## Development Status
 
-**Status:** In Progress
+Status: In Progress
 
 The team is progressively developing, reviewing, and integrating the assigned components and application features.
 

@@ -1,50 +1,40 @@
 import NetflixBannerImage from "../../assets/image/logo.png";
-import { Play, Info } from "lucide-react";
+import { Play, Plus, Check } from "lucide-react";
 import styles from "./Banner.module.css";
-import { useEffect, useState } from "react";
-import { movieInstance } from "../../utility/MovieInstance.js";
-import requests from "../../utility/requestUrls.js";
-const BANNER_BASE = "https://image.tmdb.org/t/p/original/";
+import { useMemo, useState } from "react";
+import { useMyList, useTrailer } from "../../context/hooks.js";
+import { getTitle, imageUrl, truncate } from "../../utility/movieMeta.js";
 
-const Banner = () => {
-  const [bannerImage, setBannerImage] = useState({});
+/**
+ * Hero banner. Receives already-loaded items from the page (no fetching of
+ * its own, so the originals list is requested only once) and shows one at random.
+ */
+const Banner = ({ items = [], loading = false }) => {
+  // Picked once per page view so the banner doesn't change on every re-render.
+  const [seed] = useState(() => Math.random());
+  const openTrailer = useTrailer();
+  const { has, toggle } = useMyList();
 
-  useEffect(() => {
-    const fetchBannerImage = async () => {
-      try {
-        const response = await movieInstance.get(
-          requests.fetchNetflixOriginals,
-        );
+  const movie = useMemo(() => {
+    const candidates = items.filter((m) => m.backdrop_path && m.overview);
+    return candidates.length ? candidates[Math.floor(seed * candidates.length)] : null;
+  }, [items, seed]);
 
-        setBannerImage(
-          response.data.results[
-            Math.floor(Math.random() * response.data.results.length)
-          ],
-        );
-      } catch (error) {
-        console.error("Error fetching banner image:", error);
-      }
-    };
-
-    fetchBannerImage();
-  }, []);
-  console.log(bannerImage);
-
-  function truncateString(str, num) {
-    if (str?.length > num) {
-      return str.slice(0, num) + "...";
-    }
-    return str;
-  }
+  const inList = movie ? has(movie) : false;
+  const backdrop = movie ? imageUrl(movie.backdrop_path, "w1280") : null;
 
   return (
     <div
       className={styles.banner}
       style={{
         backgroundSize: "cover",
-        backgroundImage: bannerImage?.backdrop_path
-          ? `url("${BANNER_BASE}${bannerImage.backdrop_path}")`
-          : "none",
+        // While loading show a plain dark banner; if loading failed, fall back
+        // to the static image defined in the CSS.
+        ...(backdrop
+          ? { backgroundImage: `url("${backdrop}")` }
+          : loading
+            ? { backgroundImage: "none" }
+            : {}),
       }}
     >
       <div className={styles.contents}>
@@ -56,24 +46,29 @@ const Banner = () => {
         />
 
         {/* title */}
-        <h1 className={styles.title}>
-          {" "}
-          {bannerImage?.original_name || bannerImage?.title}{" "}
-        </h1>
+        <h1 className={styles.title}>{movie ? getTitle(movie) : ""}</h1>
 
         {/* description */}
-        <h1 className={styles.description}>
-          {truncateString(bannerImage?.overview, 150)}
-        </h1>
+        <p className={styles.description}>{movie ? truncate(movie.overview, 150) : ""}</p>
 
         {/* buttons */}
         <div className={styles.buttonContainer}>
-          <button className={styles.button}>
-            {" "}
+          <button
+            type="button"
+            className={styles.button}
+            disabled={!movie}
+            onClick={() => openTrailer(movie)}
+          >
             <Play size={30} /> Play
           </button>
-          <button className={styles.button}>
-            <Info size={30} /> My List
+          <button
+            type="button"
+            className={styles.button}
+            disabled={!movie}
+            onClick={() => toggle(movie)}
+            aria-pressed={inList}
+          >
+            {inList ? <Check size={30} /> : <Plus size={30} />} My List
           </button>
         </div>
       </div>

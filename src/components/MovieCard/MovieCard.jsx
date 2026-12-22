@@ -4,13 +4,29 @@ import { BsPlusCircle } from "react-icons/bs";
 import { GoCheckCircleFill } from "react-icons/go";
 import { IoIosArrowDropdownCircle } from "react-icons/io";
 import { useEffect, useRef, useState } from "react";
-
-const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
+import { useMyList, useTrailer } from "../../context/hooks.js";
+import {
+  getGenres,
+  getTitle,
+  getTypeLabel,
+  getYear,
+  imageUrl,
+  isRecent,
+} from "../../utility/movieMeta.js";
 
 function MovieCard({ movie }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const cardRef = useRef(null);
-  let genres = ["Adventure", "Action", "Thriller"];
+  const { has, toggle } = useMyList();
+  const openTrailer = useTrailer();
+
+  const title = getTitle(movie);
+  const inList = has(movie);
+  const genres = getGenres(movie);
+  const year = getYear(movie);
+  const rating = movie.vote_average ? movie.vote_average.toFixed(1) : null;
+  // Cards are 16:9, so prefer the landscape backdrop for both images.
+  const thumb = imageUrl(movie.backdrop_path || movie.poster_path, "w500");
 
   // Close popup when clicking or tapping outside
   useEffect(() => {
@@ -28,9 +44,15 @@ function MovieCard({ movie }) {
     };
   }, []);
 
-  const handleCardClick = (e) => {
-    // Toggle popup on click/tap
-    setIsExpanded((prev) => !prev);
+  // Toggle popup on click/tap
+  const handleCardClick = () => setIsExpanded((prev) => !prev);
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Escape") setIsExpanded(false);
+    if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      setIsExpanded((prev) => !prev);
+    }
   };
 
   return (
@@ -38,14 +60,13 @@ function MovieCard({ movie }) {
       ref={cardRef}
       className={`${styles.cardWrapper} ${isExpanded ? styles.active : ""}`}
       onClick={handleCardClick}
+      onKeyDown={handleKeyDown}
+      tabIndex={0}
+      role="group"
+      aria-label={title}
     >
       {/* poster image */}
-      <img
-        className={styles.poster}
-        src={`${IMAGE_BASE_URL}${movie?.poster_path || movie?.backdrop_path}`}
-        alt={movie?.title || movie?.name || "Movie Poster"}
-        loading="lazy"
-      />
+      <img className={styles.poster} src={thumb} alt={title} loading="lazy" />
 
       {/* hover & click popup card */}
       <div
@@ -53,59 +74,68 @@ function MovieCard({ movie }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* img */}
-        <img
-          className={styles.hoverImage}
-          src={`${IMAGE_BASE_URL}${movie?.backdrop_path || movie?.poster_path}`}
-          alt={movie?.title || movie?.name || "Movie Preview"}
-        />
-        {/* badge */}
-        <div className={styles.badge}>Recently added</div>
+        <img className={styles.hoverImage} src={thumb} alt="" />
+
+        <h3 className={styles.popupTitle}>{title}</h3>
+
+        {/* badge - only for titles released in the last 90 days */}
+        {isRecent(movie) && <div className={styles.badge}>Recently added</div>}
 
         {/* button row */}
         <div className={styles.buttonsRow}>
-          <FaCirclePlay
-            className={styles.circleButton}
-            color="white"
-            size={36}
-          />
-          <BsPlusCircle
-            className={styles.circleButton}
-            color="white"
-            size={36}
-          />
-          <GoCheckCircleFill
-            className={styles.circleButton}
-            color="white"
-            size={36}
-          />
-          <IoIosArrowDropdownCircle
-            color="white"
-            size={36}
-            className={styles.circleButtonSmall}
+          <button
+            type="button"
+            className={styles.iconBtn}
+            onClick={() => openTrailer(movie)}
+            aria-label={`Play trailer for ${title}`}
+          >
+            <FaCirclePlay className={styles.circleButton} color="white" size={36} />
+          </button>
+          <button
+            type="button"
+            className={styles.iconBtn}
+            onClick={() => toggle(movie)}
+            aria-label={inList ? `Remove ${title} from My List` : `Add ${title} to My List`}
+            aria-pressed={inList}
+          >
+            {inList ? (
+              <GoCheckCircleFill className={styles.circleButton} color="white" size={36} />
+            ) : (
+              <BsPlusCircle className={styles.circleButton} color="white" size={36} />
+            )}
+          </button>
+          <button
+            type="button"
+            className={`${styles.iconBtn} ${styles.iconBtnEnd}`}
             onClick={() => setIsExpanded(false)}
-          />
+            aria-label="Close preview"
+          >
+            <IoIosArrowDropdownCircle
+              color="white"
+              size={36}
+              className={styles.circleButtonSmall}
+            />
+          </button>
         </div>
 
         {/* meta data */}
         <div className={styles.metaRow}>
-          <span className={styles.tag}>U/A 16+</span>
-          <span className={styles.tag}>Movie</span>
-          <span className={styles.tag}>HD</span>
+          {year && <span className={styles.tag}>{year}</span>}
+          <span className={styles.tag}>{getTypeLabel(movie)}</span>
+          {rating && <span className={styles.tag}>&#9733; {rating}</span>}
         </div>
 
         {/* genres */}
-        <div className={styles.genres}>
-          {genres?.map((g, index) => {
-            return (
-              <span key={index}>
+        {genres.length > 0 && (
+          <div className={styles.genres}>
+            {genres.map((g, index) => (
+              <span key={g}>
                 {g}
-                {index < genres.length - 1 && (
-                  <span className={styles.dot}>• </span>
-                )}
+                {index < genres.length - 1 && <span className={styles.dot}>&bull; </span>}
               </span>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

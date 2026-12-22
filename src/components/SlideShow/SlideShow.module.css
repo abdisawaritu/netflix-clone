@@ -1,23 +1,37 @@
+/* Gap between the title and the cards. It equals how far the hover popup
+   reaches above a card (see MovieCard.module.css), so the popup never
+   covers the row title. */
 .title {
   color: white;
+  margin-bottom: 40px;
 }
 
-/* Make wrapper stable */
+/* The row's height now follows the cards, and the hover/click popup is
+   allowed to overflow it vertically (it used to be clipped at the bottom).
+   z-index is raised while a row is hovered/focused so its popup paints over
+   the rows below it. */
 .Row {
   position: relative;
+  margin-bottom: 36px;
 }
 
-/* Swiper container */
+.Row:hover,
+.Row:focus-within {
+  z-index: 20;
+}
+
+/* Swiper container: clip sideways (slider), but not vertically (popup). */
 .Row :global(.swiper) {
-  height: 265px;
-  padding: 0 50px; 
+  padding: 0 50px;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 /* Slides */
 .Row :global(.swiper-slide) {
   display: flex;
-  align-items: center;
-  height: 100%; /* remove 130% */
+  align-items: flex-start;
+  height: auto;
   transition: z-index 0.2s ease;
 }
 
@@ -51,16 +65,76 @@
   pointer-events: auto;
 }
 
+/* ...but never show an arrow that can't scroll (e.g. "previous" at the start) */
+.Row :global(.swiper-button-disabled),
+.Row:hover :global(.swiper-button-disabled) {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Loading placeholder */
+.skeletonRow {
+  display: flex;
+  gap: 12px;
+  padding: 0 50px;
+  margin-bottom: 36px;
+  overflow: hidden;
+}
+
+.skeleton {
+  flex: 0 0 calc((100% - 5 * 12px) / 5.8);
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #1a1a1a 25%, #262626 50%, #1a1a1a 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Error state */
+.error {
+  color: #b3b3b3;
+  font-size: 14px;
+  padding: 0 50px;
+  margin-bottom: 36px;
+}
+
+.retry {
+  background: none;
+  border: none;
+  color: #fff;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+}
+
 /* ===== Responsive Breakpoints ===== */
 @media (max-width: 1024px) {
   .title {
     font-size: 1.25rem;
     padding-left: 24px;
+    margin-bottom: 26px;
   }
 
   .Row :global(.swiper) {
-    height: 220px;
     padding: 0 30px;
+  }
+
+  .skeletonRow,
+  .error {
+    padding: 0 30px;
+  }
+
+  .skeleton {
+    flex-basis: calc((100% - 4 * 12px) / 4.8);
   }
 }
 
@@ -68,12 +142,24 @@
   .title {
     font-size: 1.1rem;
     padding-left: 16px;
-    margin-bottom: 4px;
+    margin-bottom: 20px;
+  }
+
+  .Row {
+    margin-bottom: 28px;
   }
 
   .Row :global(.swiper) {
-    height: 180px;
     padding: 0 16px;
+  }
+
+  .skeletonRow,
+  .error {
+    padding: 0 16px;
+  }
+
+  .skeleton {
+    flex-basis: calc((100% - 3 * 12px) / 3.8);
   }
 
   /* On mobile touch devices, swipe gestures replace arrows */
@@ -87,11 +173,19 @@
   .title {
     font-size: 0.95rem;
     padding-left: 12px;
+    margin-bottom: 16px;
   }
 
   .Row :global(.swiper) {
-    height: 140px;
     padding: 0 12px;
   }
-}
 
+  .skeletonRow,
+  .error {
+    padding: 0 12px;
+  }
+
+  .skeleton {
+    flex-basis: calc((100% - 2 * 10px) / 2.8);
+  }
+}

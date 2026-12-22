@@ -1,6 +1,6 @@
 # Netflix Clone
 
-A collaborative React-based web application inspired by Netflix. The project aims to recreate the core user interface and movie-browsing experience of Netflix, integrating movie data from The Movie Database (TMDB) API.
+A collaborative React-based web application inspired by Netflix. The project recreates the core user interface and movie-browsing experience of Netflix, using movie data from The Movie Database (TMDB) API.
 
 ## Project Overview
 
@@ -11,28 +11,26 @@ The Netflix Clone is a group project developed as part of the Evangadi Tech Acad
 - **React.js** – Building reusable UI components.
 - **Vite** – Frontend development and build tool.
 - **JavaScript (ES6+)** – Application logic and functionality.
-- **CSS3** – Styling and responsive layouts.
+- **CSS3 (CSS Modules)** – Styling and responsive layouts.
 - **Axios** – Making HTTP requests to the TMDB API.
-- **React Router** – Client-side navigation.
+- **React Router** – Client-side routing.
 - **React Icons / Lucide React** – Interface icons.
 - **Swiper.js** – Movie sliders and carousels.
-- **TMDB API** – Movie information, posters, and background images.
+- **TMDB API** – Movie information, posters, backdrops and trailers.
 - **Git & GitHub** – Version control and team collaboration.
 
 ## Key Features
 
-The project includes the following features:
+- Netflix-inspired responsive interface (desktop, tablet and mobile).
+- Hero banner with a random Netflix original, with working **Play** (trailer) and **My List** buttons.
+- Category sliders on the home page, plus dedicated pages for **TV Shows**, **Movies**, **New & Popular** and **Browse by Language**.
+- Hover (desktop) or tap (touch) preview cards with real title, year, rating and genres.
+- **Trailers** – the Play button opens the title's YouTube trailer in a modal.
+- **My List** – save titles with the `+` button; the list is stored in your browser (`localStorage`).
+- **Search** – search movies and TV shows from the header.
+- Multi-column footer linking to the real Netflix help pages.
 
-- Netflix-inspired responsive user interface.
-- Navigation header with search and profile functionality.
-- Dynamic movie banner with background images and descriptions.
-- Reusable movie cards and movie display rows.
-- Movie carousels and interactive browsing.
-- Multi-column footer with useful links and social media icons.
-- Movie data integration using the TMDB API.
-- Responsive layouts for different screen sizes.
-
-*Note: Features are being implemented and integrated progressively.*
+There is no authentication or user accounts: "Sign out" simply returns to the home page, and the Account page is a placeholder.
 
 ## Project Structure
 
@@ -40,29 +38,34 @@ The project includes the following features:
 netflix/
 ├── public/
 ├── src/
-│   ├── assets/
-│   │   └── image/
+│   ├── assets/image/          # logo and banner images
 │   ├── components/
-│   │   ├── Header/
-│   │   ├── BannerUI/
+│   │   ├── Banner/            # hero banner
+│   │   ├── DisplayRow/        # a list of category sliders
 │   │   ├── Footer/
-│   │   ├── MovieCard/
-│   │   └── DisplayRow/
-│   ├── Data/
-│   ├── Utility/
-│   │   ├── MovieInstance.js
-│   │   └── requestUrls.js
-│   ├── App.jsx
-│   ├── App.css
-│   └── index.css
-├── .env
-├── .gitignore
+│   │   ├── Header/            # nav, search, notifications, profile menu
+│   │   ├── Layout/            # header + page + footer shell
+│   │   ├── MovieCard/         # card with hover / tap preview
+│   │   ├── PosterGrid/        # grid of cards (My List, Search)
+│   │   ├── SlideShow/         # one Swiper slider with loading / error states
+│   │   └── TrailerModal/      # YouTube trailer dialog
+│   ├── context/               # My List + trailer state
+│   ├── hooks/useRows.js       # loads several TMDB lists in parallel
+│   ├── pages/                 # Home, BrowsePage, MyList, Search, Message
+│   ├── utility/
+│   │   ├── MovieInstance.js   # axios instance (adds the API key)
+│   │   ├── requestUrls.js     # TMDB endpoint paths
+│   │   ├── rowDefinitions.js  # which rows each page shows
+│   │   └── movieMeta.js       # title / year / genre helpers
+│   ├── App.jsx                # routes
+│   └── main.jsx
+├── .env.example
+├── vercel.json                # SPA rewrites for Vercel
 ├── index.html
-├── package.json
-└── README.md
+└── package.json
 ```
 
-*The structure may evolve as development continues.*
+(`src/Resources/` holds the team's design mockups and notes; it is not part of the build.)
 
 ## Getting Started
 
@@ -70,39 +73,53 @@ netflix/
 
 ```bash
 git clone https://github.com/abdisawaritu/netflix-clone.git
-```
-
-### 2. Navigate to the Project
-
-```bash
 cd netflix-clone
 ```
 
-### 3. Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure the TMDB API
+### 3. Configure the TMDB API
 
-Create a `.env` file in the project root and add your TMDB API key:
+Copy `.env.example` to `.env` and add your TMDB **v3 API key**:
 
 ```env
-VITE_TMDB_API_KEY=your_tmdb_api_key
+VITE_API_KEY=your_tmdb_v3_api_key
 ```
 
-Obtain an API key from [The Movie Database (TMDB)](https://www.themoviedb.org/).
+Get a free key from [The Movie Database (TMDB)](https://www.themoviedb.org/settings/api).
 
-**Important:** Never commit your `.env` file or expose your API credentials publicly.
+**Important:** never commit your `.env` file, and never paste the key into source files or comments. Because this is a front-end only app, the key is bundled into the JavaScript the browser downloads, so use a free, read-only TMDB key.
 
-### 5. Run the Development Server
+### 4. Run the Development Server
 
 ```bash
 npm run dev
 ```
 
 Open the local URL provided by Vite in your browser.
+
+## Scripts
+
+| Command           | What it does                                      |
+| ----------------- | ------------------------------------------------- |
+| `npm run dev`     | Start the development server                      |
+| `npm run build`   | Production build into `dist/` (needs the API key) |
+| `npm run preview` | Serve the production build locally                |
+| `npm run lint`    | Run ESLint                                        |
+
+`npm run build` **fails on purpose** if `VITE_API_KEY` is not set, so you can never publish a site that silently shows no movies.
+
+## Deploying to Vercel
+
+1. Push the repository to GitHub and import it in Vercel (the Vite preset is detected automatically).
+2. In **Project Settings → Environment Variables**, add `VITE_API_KEY` with your TMDB key for Production (and Preview if you use preview deployments).
+3. Deploy. The variable must exist **before** the build, because Vite inlines it at build time; if you add it afterwards, redeploy.
+
+`vercel.json` rewrites every path to `index.html`, so refreshing or sharing a deep link such as `/movies` works instead of returning a 404.
 
 ## Team Collaboration
 
@@ -125,7 +142,7 @@ The team is progressively developing, reviewing, and integrating the assigned co
 ## Acknowledgments
 
 - [Evangadi Tech Academy](https://www.evangadi.com/) – Learning and project guidance.
-- [TMDB](https://www.themoviedb.org/) – Movie data and images.
+- [TMDB](https://www.themoviedb.org/) – Movie data and images. This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Disclaimer
 

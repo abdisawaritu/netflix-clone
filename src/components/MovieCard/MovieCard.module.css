@@ -136,6 +136,37 @@
   color: #ddd;
 }
 
+/* Popup title (real data) */
+.popupTitle {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 10px 12px 0 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Real <button>s around the icons (keyboard + screen-reader accessible) */
+.iconBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.iconBtnEnd {
+  margin-left: auto;
+}
+
+.iconBtn:focus-visible,
+.cardWrapper:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 /* ===== Responsive Breakpoints ===== */
 
 /* Tablet: Scale hover/click card so it does NOT cover adjacent cards */
@@ -172,6 +203,11 @@
   .genres {
     font-size: 11px;
     margin: 4px 10px 8px 10px;
+  }
+
+  .popupTitle {
+    font-size: 13px;
+    margin: 8px 10px 0 10px;
   }
 }
 
@@ -221,6 +257,11 @@
     font-size: 10px;
     margin: 4px 8px 8px 8px;
   }
+
+  .popupTitle {
+    font-size: 12px;
+    margin: 6px 8px 0 8px;
+  }
 }
 
 /* Small mobile: ultra-compact */
@@ -258,6 +299,11 @@
 
   .genres {
     display: none;
+  }
+
+  .popupTitle {
+    font-size: 11px;
+    margin: 4px 6px 0 6px;
   }
 }
 

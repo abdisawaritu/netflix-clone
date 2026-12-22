@@ -1,0 +1,70 @@
+/* Shared by every page that has no hero banner. The fixed header is ~62px tall. */
+.page {
+  background: #000;
+  color: #fff;
+  min-height: 80vh;
+  padding: 100px 4% 0;
+  overflow-x: clip;
+}
+
+.browse {
+  background: #000;
+  min-height: 80vh;
+  padding-top: 90px;
+}
+
+.heading {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.browse .heading {
+  padding-left: 2%;
+  margin-bottom: 24px;
+}
+
+.sub {
+  color: #b3b3b3;
+  margin: -12px 0 28px;
+}
+
+.message {
+  color: #b3b3b3;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  max-width: 560px;
+}
+
+.message a,
+.sub a {
+  color: #fff;
+}
+
+.retry {
+  background: none;
+  border: none;
+  color: #fff;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 90px 16px 0;
+  }
+
+  .browse {
+    padding-top: 80px;
+  }
+
+  .heading {
+    font-size: 1.5rem;
+  }
+
+  .browse .heading {
+    padding-left: 16px;
+  }
+}

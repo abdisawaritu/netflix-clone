@@ -46,12 +46,18 @@
 .navLink {
   color: #f5f5f1;
   text-decoration: none;
-  font-style: 500;
+  font-weight: 500;
   transition: color 0.3s ease;
   white-space: nowrap;
 }
 .navLink:hover {
   color: #b3b3b0;
+}
+/* current page */
+.navLinkActive,
+.navLinkActive:hover {
+  color: #fff;
+  font-weight: 700;
 }
 
 /* Mobile Nav Dropdown */
@@ -116,6 +122,11 @@
 .mobileNavLink:hover {
   background-color: rgba(255, 255, 255, 0.1);
   color: #ffffff;
+}
+
+.mobileNavLinkActive {
+  color: #ffffff;
+  font-weight: 700;
 }
 
 /* right side section  */
@@ -186,6 +197,33 @@
   height: 14px;
   background-color: red;
   border-radius: 50%;
+}
+/* notifications dropdown (replaces the hardcoded "4" badge) */
+.notifContainer {
+  position: relative;
+}
+.notifMenu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 12px;
+  background-color: rgba(0, 0, 0, 0.92);
+  border: 1px solid #404040;
+  border-radius: 4px;
+  min-width: 220px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+  animation: slideDown 0.2s ease-out;
+  color: #f5f5f1;
+  font-size: 14px;
+}
+.notifEmpty {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.notifHint {
+  color: #b3b3b0;
+  font-size: 13px;
 }
 .profileContanier {
   position: relative;

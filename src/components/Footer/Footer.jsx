@@ -1,62 +1,27 @@
 import { FaFacebookF, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
 import styles from "./Footer.module.css";
 
+// These point to the real, public Netflix pages (opened in a new tab).
 const footerLinks = [
-  {
-    title: "Audio Description",
-    url: "#",
-  },
-  {
-    title: "Help Centre",
-    url: "#",
-  },
-  {
-    title: "Gift Cards",
-    url: "#",
-  },
-  {
-    title: "Media Centre",
-    url: "#",
-  },
-  {
-    title: "Investor Relations",
-    url: "#",
-  },
-  {
-    title: "Jobs",
-    url: "#",
-  },
-  {
-    title: "Terms of Use",
-    url: "#",
-  },
-  {
-    title: "Privacy",
-    url: "#",
-  },
-  {
-    title: "Legal Notices",
-    url: "#",
-  },
-  {
-    title: "Cookie Preferences",
-    url: "#",
-  },
-  {
-    title: "Corporate Information",
-    url: "#",
-  },
-  {
-    title: "Contact Us",
-    url: "#",
-  },
+  { title: "Audio Description", url: "https://www.netflix.com/browse/audio-description" },
+  { title: "Help Centre", url: "https://help.netflix.com" },
+  { title: "Gift Cards", url: "https://www.netflix.com/gift-cards" },
+  { title: "Media Centre", url: "https://media.netflix.com" },
+  { title: "Investor Relations", url: "https://ir.netflix.net" },
+  { title: "Jobs", url: "https://jobs.netflix.com" },
+  { title: "Terms of Use", url: "https://help.netflix.com/legal/termsofuse" },
+  { title: "Privacy", url: "https://help.netflix.com/legal/privacy" },
+  { title: "Legal Notices", url: "https://help.netflix.com/legal/notices" },
+  { title: "Cookie Preferences", url: "https://help.netflix.com/legal/privacy#cookies" },
+  { title: "Corporate Information", url: "https://help.netflix.com/legal/corpinfo" },
+  { title: "Contact Us", url: "https://help.netflix.com/contactus" },
 ];
 
 const socialIcons = [
-  { icon: <FaFacebookF />, label: "Facebook", url: "#" },
-  { icon: <FaInstagram />, label: "Instagram", url: "#" },
-  { icon: <FaTwitter />, label: "Twitter", url: "#" },
-  { icon: <FaYoutube />, label: "YouTube", url: "#" },
+  { icon: <FaFacebookF />, label: "Facebook", url: "https://www.facebook.com/netflixus" },
+  { icon: <FaInstagram />, label: "Instagram", url: "https://www.instagram.com/netflix" },
+  { icon: <FaTwitter />, label: "Twitter", url: "https://twitter.com/netflix" },
+  { icon: <FaYoutube />, label: "YouTube", url: "https://www.youtube.com/netflix" },
 ];
 
 function Footer() {
@@ -82,7 +47,13 @@ function Footer() {
         {/* Footer Links Grid */}
         <div className={styles.linksGrid}>
           {footerLinks.map((link) => (
-            <a key={link.title} href={link.url} className={styles.footerLink}>
+            <a
+              key={link.title}
+              href={link.url}
+              className={styles.footerLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {link.title}
             </a>
           ))}

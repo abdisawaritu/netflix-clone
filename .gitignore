@@ -28,3 +28,4 @@ dist-ssr
 
 # Task Documentation (local only)
 TASK_T15_RESPONSIVE_WALKTHROUGH.md
+.vercel

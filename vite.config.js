@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import process from 'node:process'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
@@ -20,5 +21,11 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react()],
+    test: {
+      // The suite covers pure helpers, so no browser globals are needed.
+      // Switch to "jsdom" (and install it) when component tests are added.
+      environment: 'node',
+      include: ['src/**/*.test.{js,jsx}'],
+    },
   }
 })

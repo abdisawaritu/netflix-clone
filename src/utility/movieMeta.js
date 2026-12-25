@@ -19,6 +19,16 @@ const NOW = Date.now();
 export const imageUrl = (path, size = "w500") =>
   path ? `${IMAGE_BASE}/${size}${path}` : null;
 
+// Width buckets TMDB serves for a card-sized image. A phone showing ~2 cards
+// across only needs the smallest one, so let the browser pick instead of
+// sending every device the 500px file.
+const CARD_WIDTHS = [342, 500, 780];
+
+export const imageSrcSet = (path) =>
+  path
+    ? CARD_WIDTHS.map((w) => `${IMAGE_BASE}/w${w}${path} ${w}w`).join(", ")
+    : undefined;
+
 export const hasImage = (item) => Boolean(item?.backdrop_path || item?.poster_path);
 
 export const getMediaType = (item) => item?.media_type ?? "movie";

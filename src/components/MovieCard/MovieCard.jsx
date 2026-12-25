@@ -10,9 +10,15 @@ import {
   getTitle,
   getTypeLabel,
   getYear,
+  imageSrcSet,
   imageUrl,
   isRecent,
 } from "../../utility/movieMeta.js";
+
+// Mirrors the slidesPerView breakpoints in SlideShow, so the browser can pick
+// the right width before layout.
+const CARD_SIZES =
+  "(min-width: 1280px) 17vw, (min-width: 1024px) 21vw, (min-width: 768px) 26vw, (min-width: 480px) 36vw, 45vw";
 
 function MovieCard({ movie }) {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -26,7 +32,9 @@ function MovieCard({ movie }) {
   const year = getYear(movie);
   const rating = movie.vote_average ? movie.vote_average.toFixed(1) : null;
   // Cards are 16:9, so prefer the landscape backdrop for both images.
-  const thumb = imageUrl(movie.backdrop_path || movie.poster_path, "w500");
+  const thumbPath = movie.backdrop_path || movie.poster_path;
+  const thumb = imageUrl(thumbPath, "w500");
+  const thumbSrcSet = imageSrcSet(thumbPath);
 
   // Close popup when clicking or tapping outside
   useEffect(() => {
@@ -66,7 +74,14 @@ function MovieCard({ movie }) {
       aria-label={title}
     >
       {/* poster image */}
-      <img className={styles.poster} src={thumb} alt={title} loading="lazy" />
+      <img
+        className={styles.poster}
+        src={thumb}
+        srcSet={thumbSrcSet}
+        sizes={CARD_SIZES}
+        alt={title}
+        loading="lazy"
+      />
 
       {/* hover & click popup card */}
       <div
@@ -74,7 +89,13 @@ function MovieCard({ movie }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* img */}
-        <img className={styles.hoverImage} src={thumb} alt="" />
+        <img
+          className={styles.hoverImage}
+          src={thumb}
+          srcSet={thumbSrcSet}
+          sizes={CARD_SIZES}
+          alt=""
+        />
 
         <h3 className={styles.popupTitle}>{title}</h3>
 

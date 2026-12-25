@@ -6,6 +6,7 @@ import {
   getTypeLabel,
   getYear,
   hasImage,
+  imageSrcSet,
   imageUrl,
   isRecent,
   itemKey,
@@ -33,6 +34,22 @@ describe("imageUrl", () => {
     expect(imageUrl(null)).toBeNull();
     expect(imageUrl(undefined)).toBeNull();
     expect(imageUrl("")).toBeNull();
+  });
+});
+
+describe("imageSrcSet", () => {
+  it("offers the card width buckets with their descriptors", () => {
+    expect(imageSrcSet("/poster.jpg")).toBe(
+      "https://image.tmdb.org/t/p/w342/poster.jpg 342w, " +
+        "https://image.tmdb.org/t/p/w500/poster.jpg 500w, " +
+        "https://image.tmdb.org/t/p/w780/poster.jpg 780w",
+    );
+  });
+
+  // undefined (not null) so React omits the attribute entirely.
+  it("is undefined when there is no path", () => {
+    expect(imageSrcSet(null)).toBeUndefined();
+    expect(imageSrcSet("")).toBeUndefined();
   });
 });
 

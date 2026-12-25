@@ -15,3 +15,20 @@ img{
     width: 100%;
     height: auto;
 }
+
+/* Users who ask their OS to reduce motion still need the interface to work,
+   so this removes the tweening, not the end state: the card popups, the
+   chevron rotation and the dropdowns all still open and land in the same
+   place, they just arrive instantly instead of sliding and scaling.
+   Transforms used for layout (e.g. the popup's translateX(-50%)) are
+   untouched - only their duration is. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

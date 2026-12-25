@@ -55,39 +55,39 @@ function MovieCard({ movie }) {
   // Toggle popup on click/tap
   const handleCardClick = () => setIsExpanded((prev) => !prev);
 
+  // Enter and Space come free with the <button>; Escape has to be handled
+  // here, and it bubbles up from whichever control inside the card has focus.
   const handleKeyDown = (e) => {
     if (e.key === "Escape") setIsExpanded(false);
-    if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
-      e.preventDefault();
-      setIsExpanded((prev) => !prev);
-    }
   };
 
   return (
     <div
       ref={cardRef}
       className={`${styles.cardWrapper} ${isExpanded ? styles.active : ""}`}
-      onClick={handleCardClick}
       onKeyDown={handleKeyDown}
-      tabIndex={0}
-      role="group"
-      aria-label={title}
     >
-      {/* poster image */}
-      <img
-        className={styles.poster}
-        src={thumb}
-        srcSet={thumbSrcSet}
-        sizes={CARD_SIZES}
-        alt={title}
-        loading="lazy"
-      />
+      {/* poster image - a real button, so the preview can be opened with the
+          keyboard and is announced as expandable */}
+      <button
+        type="button"
+        className={styles.posterButton}
+        onClick={handleCardClick}
+        aria-expanded={isExpanded}
+        aria-label={`${title} - show preview`}
+      >
+        <img
+          className={styles.poster}
+          src={thumb}
+          srcSet={thumbSrcSet}
+          sizes={CARD_SIZES}
+          alt=""
+          loading="lazy"
+        />
+      </button>
 
       {/* hover & click popup card */}
-      <div
-        className={`${styles.hoverCard} ${isExpanded ? styles.showCard : ""}`}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className={`${styles.hoverCard} ${isExpanded ? styles.showCard : ""}`}>
         {/* img */}
         <img
           className={styles.hoverImage}

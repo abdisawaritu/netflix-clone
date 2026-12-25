@@ -13,6 +13,20 @@
   z-index: 1000;
 }
 
+/* Wraps the poster so the preview is reachable by keyboard. It has to carry
+   the poster's old layout role (block, full width, above the popup). */
+.posterButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  border-radius: 6px;
+}
+
 .poster {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -162,7 +176,7 @@
 }
 
 .iconBtn:focus-visible,
-.cardWrapper:focus-visible {
+.posterButton:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }

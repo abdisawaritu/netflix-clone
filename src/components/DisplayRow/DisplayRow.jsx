@@ -13,7 +13,7 @@ const DisplayRow = ({ rows, data, onRetry }) => (
         title={row.title}
         movies={data[row.key]?.items ?? []}
         status={data[row.key]?.status ?? "loading"}
-        onRetry={onRetry}
+        onRetry={() => onRetry(row.key)}
       />
     ))}
   </div>

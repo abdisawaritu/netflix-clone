@@ -78,6 +78,11 @@ cd netflix-clone
 
 ### 2. Install Dependencies
 
+This project needs **Node 22.22.0 or newer** (`react-router` sets that floor;
+`.nvmrc` and the `engines` field both pin it). With nvm, `nvm use` picks it up.
+On an older Node, `npm install` warns `EBADENGINE` and the build may fail in
+ways that are hard to read.
+
 ```bash
 npm install
 ```
@@ -113,13 +118,46 @@ Open the local URL provided by Vite in your browser.
 
 `npm run build` **fails on purpose** if `VITE_API_KEY` is not set, so you can never publish a site that silently shows no movies.
 
-## Deploying to Vercel
+## Deploying
 
-1. Push the repository to GitHub and import it in Vercel (the Vite preset is detected automatically).
-2. In **Project Settings → Environment Variables**, add `VITE_API_KEY` with your TMDB key for Production (and Preview if you use preview deployments).
-3. Deploy. The variable must exist **before** the build, because Vite inlines it at build time; if you add it afterwards, redeploy.
+The project is configured for **both Vercel and Netlify**, so each team member
+can deploy their own copy without sharing one project. Each host reads only its
+own file and ignores the other's:
 
-`vercel.json` rewrites every path to `index.html`, so refreshing or sharing a deep link such as `/movies` works instead of returning a 404.
+| Host    | Config file     | What it does                              |
+| ------- | --------------- | ----------------------------------------- |
+| Vercel  | `vercel.json`   | Rewrites every path to `index.html`       |
+| Netlify | `netlify.toml`  | Build command, publish dir, SPA redirect, asset caching |
+
+Whichever you pick, one rule matters more than the rest: **`VITE_API_KEY` must
+exist before the build runs.** Vite inlines `VITE_*` variables at build time, so
+adding the variable afterwards does nothing until you redeploy. `npm run build`
+fails on purpose when the key is missing, so a missing variable looks like a
+failed build rather than a site that silently shows no movies.
+
+Use your **own** TMDB key rather than a teammate's. The key is bundled into the
+JavaScript the browser downloads — unavoidable in a front-end only app — so keep
+it a free, read-only v3 key.
+
+### Vercel
+
+1. Import the repository in Vercel (the Vite preset is detected automatically).
+2. **Project Settings → Environment Variables** → add `VITE_API_KEY` for Production
+   (and Preview, if you use preview deployments).
+3. Deploy.
+
+### Netlify
+
+1. **Add new site → Import an existing project** and pick this repository. The
+   build command and publish directory come from `netlify.toml`, so leave them
+   as detected.
+2. **Site configuration → Environment variables** → add `VITE_API_KEY`. Do this
+   *before* the first deploy, or it will fail with the missing-key error.
+3. Deploy. `.nvmrc` pins Node 22.22.0, which Netlify respects automatically.
+
+Deep links such as `/movies` work on both hosts: each config serves `index.html`
+for unknown paths so React Router can handle the URL, instead of returning a 404
+on refresh or on a shared link.
 
 ## Team Collaboration
 

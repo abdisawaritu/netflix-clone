@@ -78,6 +78,11 @@ cd netflix-clone
 
 ### 2. Install Dependencies
 
+This project needs **Node 22.22.0 or newer** (`react-router` sets that floor;
+`.nvmrc` and the `engines` field both pin it). With nvm, `nvm use` picks it up.
+On an older Node, `npm install` warns `EBADENGINE` and the build may fail in
+ways that are hard to read.
+
 ```bash
 npm install
 ```
@@ -148,7 +153,7 @@ it a free, read-only v3 key.
    as detected.
 2. **Site configuration → Environment variables** → add `VITE_API_KEY`. Do this
    *before* the first deploy, or it will fail with the missing-key error.
-3. Deploy. `.nvmrc` pins Node 22, which Netlify respects automatically.
+3. Deploy. `.nvmrc` pins Node 22.22.0, which Netlify respects automatically.
 
 Deep links such as `/movies` work on both hosts: each config serves `index.html`
 for unknown paths so React Router can handle the URL, instead of returning a 404

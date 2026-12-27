@@ -21,6 +21,12 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react()],
+    // Vitest and `vite build` both use node_modules/.vite for the dependency
+    // optimizer cache. Sharing one directory lets a stale cache break test
+    // collection with "Cannot read properties of undefined (reading 'config')",
+    // which looks like a broken suite but is fixed by deleting the cache.
+    // Vitest runs with mode "test", so give it a directory of its own.
+    cacheDir: mode === 'test' ? 'node_modules/.vite-test' : 'node_modules/.vite',
     test: {
       // The suite covers pure helpers, so no browser globals are needed.
       // Switch to "jsdom" (and install it) when component tests are added.

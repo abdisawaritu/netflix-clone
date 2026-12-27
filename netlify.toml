@@ -1,0 +1,35 @@
+# Netlify deployment config.
+#
+# This repo can be deployed to either host: Netlify reads this file and ignores
+# vercel.json, Vercel reads vercel.json and ignores this one. Keeping both lets
+# each team member deploy their own copy without fighting over one project.
+#
+# The TMDB key is NOT set here - secrets never belong in a committed file.
+# Add VITE_API_KEY under Site configuration > Environment variables BEFORE the
+# first deploy; vite.config.js fails the build on purpose when it is missing.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Vite inlines VITE_* at build time, so the variable must be present for the
+# build context you are deploying (production, and deploy-preview if used).
+[build.environment]
+  NPM_FLAGS = "--no-audit --no-fund"
+
+# Single-page app: the router owns the URLs, so every path has to be served
+# index.html instead of a 404. Status 200 (not 301) keeps the path intact so
+# React Router can read it - a refresh on /movies or a shared deep link works.
+# Must come last: Netlify applies the first matching rule.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Vite fingerprints every file in assets/ (index-ABC123.js), so a given URL can
+# never change contents. Cache it for a year; index.html stays uncached so a new
+# deploy is picked up immediately.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
